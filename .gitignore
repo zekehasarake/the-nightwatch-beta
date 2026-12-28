@@ -1,0 +1,6 @@
+# what belongs to one PC or one person: settings, keys, history, uploads; and downloaded programs and models
+data/
+programs/
+models/
+installer/out/
+__pycache__/

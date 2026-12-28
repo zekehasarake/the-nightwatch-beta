@@ -1,0 +1,748 @@
+{
+ "base": [
+  {
+   "url": "https://api.nuget.org/v3-flatcontainer/python/3.14.11/python.3.14.11.nupkg",
+   "size": 15875752,
+   "sha": "sha512:wulgx7C++1DVsQaHcx2HDs3WkJWf0K4jYTh2MS/lmgPX0ch/pt4VFS5YV2CnMq5zLQ/RUjbpwvZUeUooBaS3OQ==",
+   "to": "programs\\python",
+   "kind": "zip"
+  },
+  {
+   "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-64-bit.7z.exe",
+   "size": 69576064,
+   "sha": "61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391",
+   "to": "programs\\git",
+   "kind": "sfx"
+  },
+  {
+   "url": "https://github.com/earendil-works/pi/releases/download/v1.11.0/pi-windows-x64.zip",
+   "size": 62102743,
+   "sha": "551ef784e8cb1e9ad72fe0ba266302072517794e695db2463c1b6f5a39115811",
+   "to": "programs\\pi-1.11.0",
+   "kind": "zip"
+  }
+ ],
+ "engine": {
+  "cuda13": [
+   {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13548/llama-b13548-bin-win-cuda-13.5-x64.zip",
+    "size": 240170431,
+    "sha": "0bc52f4991ce136b0b35517f44e89a2bc26b4b6c8d5af49a5cd268502d5a5da2",
+    "to": "programs\\llama",
+    "kind": "zip"
+   },
+   {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13548/cudart-llama-bin-win-cuda-13.5-x64.zip",
+    "size": 426314199,
+    "sha": "c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba",
+    "to": "programs\\llama",
+    "kind": "zip"
+   }
+  ],
+  "cuda12": [
+   {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13548/llama-b13548-bin-win-cuda-12.4-x64.zip",
+    "size": 408114484,
+    "sha": "a2670414044f5f180eb50becd17d0987ce2d4494784c1857fb9caf46620fdf3e",
+    "to": "programs\\llama",
+    "kind": "zip"
+   },
+   {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13548/cudart-llama-bin-win-cuda-12.4-x64.zip",
+    "size": 391443627,
+    "sha": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+    "to": "programs\\llama",
+    "kind": "zip"
+   }
+  ],
+  "vulkan": [
+   {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13548/llama-b13548-bin-win-vulkan-x64.zip",
+    "size": 31112072,
+    "sha": "3e5fec8ec11e2c36b947a69a4e443574d91bb9da910ba578bf1507acea278827",
+    "to": "programs\\llama",
+    "kind": "zip"
+   }
+  ],
+  "cpu": [
+   {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13548/llama-b13548-bin-win-cpu-x64.zip",
+    "size": 27731024,
+    "sha": "1513a0fd44d607b42828b6499f56ff6b3c7a94bd91770e8305c90d408f44cbc6",
+    "to": "programs\\llama",
+    "kind": "zip"
+   }
+  ]
+ },
+ "models": [
+  {
+   "key": "Q5_K_XL",
+   "name": "Qwen4 35B (Q5 K XL)",
+   "need": 29.0,
+   "context": 131072,
+   "moe": true,
+   "eyes": "models\\qwen4-mmproj-BF16.gguf",
+   "main": "models\\Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+   "files": [
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+     "size": 27838636640,
+     "sha": "22db74d363c3e30d1c5d6aee2a73cecbf845cb4d072119bafe2b942cd26639a3",
+     "to": "models\\Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+     "size": 15360344256,
+     "sha": "936673997e4764f046df6db5b59875c26b2b7cd0dfeb4e369458b02bb9c2f25e",
+     "to": "models\\Qwen4-35B-A3B-UD-Q5_K_XL-00002-of-00002.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/mmproj-BF16.gguf",
+     "size": 902822144,
+     "sha": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+     "to": "models\\qwen4-mmproj-BF16.gguf",
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "key": "Q4_K_XL",
+   "name": "Qwen4 35B (Q4 K XL)",
+   "need": 26.0,
+   "context": 131072,
+   "moe": true,
+   "eyes": "models\\qwen4-mmproj-BF16.gguf",
+   "main": "models\\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+   "files": [
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+     "size": 24719106144,
+     "sha": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6",
+     "to": "models\\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+     "size": 11520258240,
+     "sha": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+     "to": "models\\Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/mmproj-BF16.gguf",
+     "size": 902822144,
+     "sha": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+     "to": "models\\qwen4-mmproj-BF16.gguf",
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "key": "IQ4_XS",
+   "name": "Qwen4 35B (IQ4 XS)",
+   "need": 22.0,
+   "context": 131072,
+   "moe": true,
+   "eyes": "models\\qwen4-mmproj-BF16.gguf",
+   "main": "models\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+   "files": [
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+     "size": 20516282464,
+     "sha": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+     "to": "models\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+     "size": 11520258240,
+     "sha": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+     "to": "models\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/mmproj-BF16.gguf",
+     "size": 902822144,
+     "sha": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+     "to": "models\\qwen4-mmproj-BF16.gguf",
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "key": "Q2_K_XL",
+   "name": "Qwen4 35B (Q2 K XL)",
+   "need": 18.0,
+   "context": 131072,
+   "moe": true,
+   "eyes": "models\\qwen4-mmproj-BF16.gguf",
+   "main": "models\\Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+   "files": [
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+     "size": 16161538144,
+     "sha": "f24fad17c2c44302e95b501338790ab60b71da283e91460c4222a420cf01d406",
+     "to": "models\\Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf",
+     "size": 11520258240,
+     "sha": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+     "to": "models\\Qwen4-35B-A3B-UD-Q2_K_XL-00002-of-00002.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/mmproj-BF16.gguf",
+     "size": 902822144,
+     "sha": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+     "to": "models\\qwen4-mmproj-BF16.gguf",
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "key": "Qwen3.5 9B",
+   "name": "Qwen3.5 9B",
+   "need": 9.5,
+   "context": 65536,
+   "moe": false,
+   "eyes": "models\\Qwen3.5-9B-mmproj-BF16.gguf",
+   "main": "models\\Qwen3.5-9B-UD-Q4_K_XL.gguf",
+   "files": [
+    {
+     "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-UD-Q4_K_XL.gguf",
+     "size": 5966095584,
+     "sha": "6f5d30666c2d8ae16a306e616d95341dcf3cc46810df84d7e6f5a7d1e4c1b293",
+     "to": "models\\Qwen3.5-9B-UD-Q4_K_XL.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/mmproj-BF16.gguf",
+     "size": 921705024,
+     "sha": "853698ce7aa6c7ba732478bad280240969ddf7b0fcbf93900046f63903a83383",
+     "to": "models\\Qwen3.5-9B-mmproj-BF16.gguf",
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "key": "Qwen3.5 4B",
+   "name": "Qwen3.5 4B",
+   "need": 5.0,
+   "context": 65536,
+   "moe": false,
+   "eyes": "models\\Qwen3.5-4B-mmproj-BF16.gguf",
+   "main": "models\\Qwen3.5-4B-UD-Q4_K_XL.gguf",
+   "files": [
+    {
+     "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-UD-Q4_K_XL.gguf",
+     "size": 2912109728,
+     "sha": "b252c5610a42ca82d20fe2a12813e9d069eed89292907e26c783eeb0bc961bc7",
+     "to": "models\\Qwen3.5-4B-UD-Q4_K_XL.gguf",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/mmproj-BF16.gguf",
+     "size": 675569344,
+     "sha": "302b92d565080b9cc0281186979ae75a7429ec23d14f6f7607a035539b21f3a6",
+     "to": "models\\Qwen3.5-4B-mmproj-BF16.gguf",
+     "kind": "file"
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "key": "office",
+   "name": "Office documents",
+   "text": "Make and change Word, Excel, PowerPoint and PDF files, read scanned pages, and turn one kind into another.",
+   "files": [
+    {
+     "url": "https://files.pythonhosted.org/packages/d0/00/1e03a4989fa5795da308cd774f05b704ace555a70f9bf9d3be057b680bcf/python_docx-1.2.0-py3-none-any.whl",
+     "size": 252987,
+     "sha": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+     "size": 250910,
+     "sha": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl",
+     "size": 472788,
+     "sha": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/22/9e/d1dfa9f3fe72390050fff365c34137aab93f9d46771046fdd33ba0281ada/pypdf-7.4.2-py3-none-any.whl",
+     "size": 441183,
+     "sha": "50c057d2928b337757944aff50d9da4f72666381f9f94f3684f490f1380bd3f7",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/48/35/d901dff630dee146b0c3efeb4d1038c46bb30654bcb021d6f0f797bb4acc/lxml-6.2.1-cp314-cp314-win_amd64.whl",
+     "size": 4143787,
+     "sha": "4507e3c6e0586c7d26aae76afe0c397a438f428ec8b9924ed60b2a482b6c24c7",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/50/e2/7ad17747517e4c813dca78257d6bb593466f8231baf1384bc98d92745edb/pillow-13.0.0-cp314-cp314-win_amd64.whl",
+     "size": 7281830,
+     "sha": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/ec/ae/fff452ce6310e87e8b94ea9b941123320b0b1567367466afab7c9ef8d60c/xlsxwriter-3.3.7-py3-none-any.whl",
+     "size": 194569,
+     "sha": "84de3a3305e003b4d5a8dfaa48af9b62dc0f3c8a216bda967d032e9e6ec738ae",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+     "size": 45571,
+     "sha": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+     "size": 18059,
+     "sha": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-windows-x86_64.zip",
+     "size": 46261717,
+     "sha": "e2a4ef90759932b574f4e4afcf624b7f8b9b14cbba8744e86266a9096d351247",
+     "to": "programs\\pandoc",
+     "kind": "zip"
+    },
+    {
+     "url": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-pc-windows-msvc.zip",
+     "size": 22463684,
+     "sha": "19ce3551153c2fe7ee9fa2f95208310c8f4d3209fedb699e0333faf8913f6736",
+     "to": "programs\\typst",
+     "kind": "zip"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/27/50/73023b28115d518e2e6a5b8f55e597bc6f64302bedc0fb80abb90fbe2e1c/pypdfium2-5.16.1-py3-none-win_amd64.whl",
+     "size": 4294249,
+     "sha": "90e3484ee3eec10daddf2d1509e7d7bd06e845437b76941e870720633df13391",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    }
+   ]
+  },
+  {
+   "key": "video",
+   "name": "Video and sound editing",
+   "text": "Cut, join, shrink and convert videos and sound, with FFmpeg.",
+   "files": [
+    {
+     "url": "https://github.com/GyanD/codexffmpeg/releases/download/2026-12-21-git-2d91dece3c/ffmpeg-2026-12-21-git-2d91dece3c-essentials_build.zip",
+     "size": 124457069,
+     "sha": "3da8416cff1049449fbfd2b46f457ffaf9515d35e5fb05c6d22d19c2ae31e98a",
+     "to": "programs\\ffmpeg",
+     "kind": "zip"
+    }
+   ]
+  },
+  {
+   "key": "transcripts",
+   "name": "Transcripts and subtitles",
+   "text": "Turn meetings, interviews and videos into text or subtitles, on this PC, with Whisper. Goes well with video editing.",
+   "files": [
+    {
+     "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+     "size": 9168428,
+     "sha": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
+     "to": "programs\\whisper",
+     "kind": "zip"
+    },
+    {
+     "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin",
+     "size": 574041195,
+     "sha": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+     "to": "programs\\whisper\\model.bin",
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "key": "speech",
+   "name": "Read aloud",
+   "text": "Turn texts into spoken sound files with natural voices, on this PC, with Kokoro. English only.",
+   "files": [
+    {
+     "url": "https://files.pythonhosted.org/packages/24/a5/100a7c200e696b2756838b0bdb83e9cf96f62e524d44d43daba0a8e9d6fe/sherpa_onnx-1.13.8-cp314-cp314-win_amd64.whl",
+     "size": 2353481,
+     "sha": "1ced230bdd02f4d50106ce5c41e5f9142b45248e67ca532c84439d0475932bb8",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/94/38/64356ad97f68fffcf01fe7545407ad18a2ea86c1ffae5b0950f7fac73638/sherpa_onnx_core-1.13.8-py3-none-win_amd64.whl",
+     "size": 16903581,
+     "sha": "5579e80196d516e6dae23c8f629292ce3142ab8869925d32b94612fd86f93733",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2",
+     "size": 319625534,
+     "sha": "912804855a04745fa77a30be545b3f9a5d15c4d66db00b88cbcd4921df605ac7",
+     "to": "programs\\voices",
+     "kind": "7z"
+    }
+   ]
+  },
+  {
+   "key": "photos",
+   "name": "Photo batches",
+   "text": "Resize, crop, convert and stamp many pictures at once, with ImageMagick.",
+   "files": [
+    {
+     "url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-portable-Q16-HDRI-x64.7z",
+     "size": 12333276,
+     "sha": "709ceb8d7284812a6f0cf9ab233467271a8e5ed8915cb5383afe91e4fd1da320",
+     "to": "programs\\imagemagick",
+     "kind": "7z"
+    }
+   ]
+  },
+  {
+   "key": "data",
+   "name": "Data and big tables",
+   "text": "Questions about large CSV, Excel and Parquet files, with DuckDB.",
+   "files": [
+    {
+     "url": "https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-cli-windows-amd64.zip",
+     "size": 19890817,
+     "sha": "9df372514a06e9edbdca294cc43fdfbfc4e80799c8292d0964239cfcbb8718cf",
+     "to": "programs\\duckdb",
+     "kind": "zip"
+    }
+   ]
+  },
+  {
+   "key": "charts",
+   "name": "Charts and analysis",
+   "text": "Work out figures from tables and draw them as charts, with pandas and Matplotlib.",
+   "files": [
+    {
+     "url": "https://files.pythonhosted.org/packages/74/e2/494516771374b43060c1b778b371cba53d576abd3aee1275eecd73896e3b/numpy-2.5.5-cp314-cp314-win_amd64.whl",
+     "size": 12710543,
+     "sha": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/73/b5/b576756829e1d28782e23486c42c1609add406a716daa4caff4b453efff6/pandas-3.1.2-cp314-cp314-win_amd64.whl",
+     "size": 10813635,
+     "sha": "0849f0025cac1a7f08f0a30c1896893b20fdd2254941b1b62c34a95de0ac65a6",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/ea/61/4315ef0d63937fe56f451887b4a0be3b8e8b22cf1d92a8d157caac54570d/matplotlib-3.11.2-cp314-cp314-win_amd64.whl",
+     "size": 9505972,
+     "sha": "ecea603dd2fbf8242fd31a305a8b12a4ece2de28096870c65fdd0d1e35b8d9a6",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl",
+     "size": 92853,
+     "sha": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+     "size": 348210,
+     "sha": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/15/41/3df8cc14bb572c8b447f9dfbc876703f0f2f2896058285b5c87a1d4a638d/contourpy-1.4.0-cp314-cp314-win_amd64.whl",
+     "size": 240101,
+     "sha": "181bea01bc742734ae672fa00c717d855dd35e1f029536406538c52e7b0cd73d",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl",
+     "size": 8321,
+     "sha": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/18/63/0057e999a328987a9be98418d2c9e8dbffafe79bd3237976b59dab60e046/fonttools-4.69.1-cp314-cp314-win_amd64.whl",
+     "size": 2974412,
+     "sha": "84f2d9610b216bd13d2b9a2a26f0e7d31791f4564a7d5a8bc3048919ec2b678a",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/4e/0e/49522e1ab5788cbaf63a26fbd3b851f9028616828c961b8a31b35cb96df8/kiwisolver-1.5.1-cp314-cp314-win_amd64.whl",
+     "size": 72282,
+     "sha": "f4167e87b397f273dc2356fcf1eaf50a6bac51e6105f45103ef7129c8efb0255",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+     "size": 140049,
+     "sha": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/ec/8b/ce4d6756098c77d74e9a6d7c9c3f705d72c66f9e05f4af7a0305c6a2dbb3/pyparsing-3.3.4-py3-none-any.whl",
+     "size": 124815,
+     "sha": "908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://files.pythonhosted.org/packages/50/e2/7ad17747517e4c813dca78257d6bb593466f8231baf1384bc98d92745edb/pillow-13.0.0-cp314-cp314-win_amd64.whl",
+     "size": 7281830,
+     "sha": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    }
+   ]
+  },
+  {
+   "key": "web",
+   "name": "Web coding",
+   "text": "Run and test JavaScript projects, with Node.js.",
+   "files": [
+    {
+     "url": "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip",
+     "size": 41382715,
+     "sha": "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e",
+     "to": "programs\\node",
+     "kind": "zip"
+    }
+   ]
+  },
+  {
+   "key": "games",
+   "name": "Making games",
+   "text": "Libraries for games it builds: pygame for Python, Phaser and three.js for the browser.",
+   "files": [
+    {
+     "url": "https://files.pythonhosted.org/packages/6e/29/deab82fac6d2f97d425aa2dbd6644d363a134b31ee8ecf749e9a30656634/pygame_ce-2.5.9-cp314-cp314-win_amd64.whl",
+     "size": 9913658,
+     "sha": "9ae2f53d4da3131bbb826e10dcc8d4652fe133c74f83418be9d9cd353db6482a",
+     "to": "programs\\python\\tools\\Lib\\site-packages",
+     "kind": "wheel"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js",
+     "size": 1196122,
+     "sha": "e92ddef111ba42e92d316979c732311757093688ea1810591cb7aa2858eba7a7",
+     "to": "programs\\games\\phaser.min.js",
+     "kind": "file"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+     "size": 675006,
+     "sha": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
+     "to": "programs\\games\\three.module.js",
+     "kind": "file"
+    },
+    {
+     "url": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.js",
+     "size": 1500994,
+     "sha": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
+     "to": "programs\\games\\three.core.js",
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "key": "pictures",
+   "name": "Picture maker",
+   "text": "Draws pictures from words, with ComfyUI and Z-Image Turbo.",
+   "files": [
+    {
+     "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_nvidia.7z",
+     "size": 1970315900,
+     "sha": "ee186ed7678eba4ce4afde6c1d4c0ff8eff708043fa7bf926c2bdb28e7b59f1d",
+     "to": "programs\\comfyui",
+     "kind": "7z"
+    },
+    {
+     "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+     "size": 6201001296,
+     "sha": "be517ebd47c912a5626a588e1aeea43e6be4a43c0cdcd2b48a2a780d9f358635",
+     "to": "programs\\comfyui\\ComfyUI_windows_portable\\ComfyUI\\models\\diffusion_models\\z_image_turbo_int8_convrot.safetensors",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+     "size": 5631994051,
+     "sha": "72450b19758172c5a7273cf7de729d1c17e7f434a104a00167624cba94f68f15",
+     "to": "programs\\comfyui\\ComfyUI_windows_portable\\ComfyUI\\models\\text_encoders\\qwen_3_4b_fp8_mixed.safetensors",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors",
+     "size": 335304388,
+     "sha": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38",
+     "to": "programs\\comfyui\\ComfyUI_windows_portable\\ComfyUI\\models\\vae\\ae.safetensors",
+     "kind": "file"
+    }
+   ]
+  },
+  {
+   "key": "clips",
+   "name": "Video maker",
+   "text": "Makes silent 2-second video clips from words, with ComfyUI and Wan 2.2.",
+   "files": [
+    {
+     "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_nvidia.7z",
+     "size": 1970315900,
+     "sha": "ee186ed7678eba4ce4afde6c1d4c0ff8eff708043fa7bf926c2bdb28e7b59f1d",
+     "to": "programs\\comfyui",
+     "kind": "7z"
+    },
+    {
+     "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+     "size": 9999658848,
+     "sha": "456f901338bd9eadbded3828b819109a9b68e8a525ca5cf8d0049a69fcfeca1e",
+     "to": "programs\\comfyui\\ComfyUI_windows_portable\\ComfyUI\\models\\diffusion_models\\wan2.2_ti2v_5B_fp16.safetensors",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/ddc3310a3aea914622253a6ef0f14b114ef62f3d/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+     "size": 6735906897,
+     "sha": "c3355d30191f1f066b26d93fba017ae9809dce6c627dda5f6a66eaa651204f68",
+     "to": "programs\\comfyui\\ComfyUI_windows_portable\\ComfyUI\\models\\text_encoders\\umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+     "kind": "file"
+    },
+    {
+     "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/5df3a4a3ed0628002308022198249dbbbd045d09/split_files/vae/wan2.2_vae.safetensors",
+     "size": 1409400960,
+     "sha": "e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156",
+     "to": "programs\\comfyui\\ComfyUI_windows_portable\\ComfyUI\\models\\vae\\wan2.2_vae.safetensors",
+     "kind": "file"
+    }
+   ]
+  }
+ ],
+ "languages": [
+  {
+   "key": "en",
+   "name": "English",
+   "english": "English"
+  },
+  {
+   "key": "de",
+   "name": "Deutsch",
+   "english": "German"
+  },
+  {
+   "key": "es",
+   "name": "Español",
+   "english": "Spanish"
+  },
+  {
+   "key": "fr",
+   "name": "Français",
+   "english": "French"
+  },
+  {
+   "key": "it",
+   "name": "Italiano",
+   "english": "Italian"
+  },
+  {
+   "key": "pt",
+   "name": "Português",
+   "english": "Portuguese"
+  },
+  {
+   "key": "nl",
+   "name": "Nederlands",
+   "english": "Dutch"
+  },
+  {
+   "key": "pl",
+   "name": "Polski",
+   "english": "Polish"
+  },
+  {
+   "key": "sv",
+   "name": "Svenska",
+   "english": "Swedish"
+  },
+  {
+   "key": "tr",
+   "name": "Türkçe",
+   "english": "Turkish"
+  },
+  {
+   "key": "uk",
+   "name": "Українська",
+   "english": "Ukrainian"
+  },
+  {
+   "key": "ru",
+   "name": "Русский",
+   "english": "Russian"
+  },
+  {
+   "key": "ar",
+   "name": "العربية",
+   "english": "Arabic"
+  },
+  {
+   "key": "hi",
+   "name": "हिन्दी",
+   "english": "Hindi"
+  },
+  {
+   "key": "id",
+   "name": "Indonesia",
+   "english": "Indonesian"
+  },
+  {
+   "key": "vi",
+   "name": "Tiếng Việt",
+   "english": "Vietnamese"
+  },
+  {
+   "key": "zh",
+   "name": "简体中文",
+   "english": "Simplified Chinese"
+  },
+  {
+   "key": "ja",
+   "name": "日本語",
+   "english": "Japanese"
+  },
+  {
+   "key": "ko",
+   "name": "한국어",
+   "english": "Korean"
+  }
+ ]
+}
