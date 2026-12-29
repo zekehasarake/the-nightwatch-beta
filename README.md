@@ -3,6 +3,8 @@
 <p align="center">An AI assistant that runs entirely on your own PC.<br>Leave it a list of jobs before bed, or just talk to it. No account, no subscription.</p>
 <p align="center"><b>Early beta.</b> Free to use, change and share for non-commercial purposes (<a href="LICENSE.md">PolyForm Noncommercial</a>). Selling it is not allowed.</p>
 
+<p align="center"><img src="docs/hero.png" alt="The Nightwatch on a PC and a phone, with example content"></p>
+
 ## What it does
 
 - **Works through a job list.** Put chores on the list and it does them one by one, or at a time you set. Big jobs are split into steps.
@@ -18,6 +20,12 @@
 - **Can work on your screen** (experimental, off by default), asking before every click.
 - **Fits around you.** Start with Windows, switch the PC off at a time you name, or let other AI agents on your PC ask it things.
 - **Runs commands on your PC.** To do its jobs it writes files and runs commands by itself, without asking first. A guard checks each step.
+
+## On your phone
+
+<p align="center"><img src="docs/phones.png" alt="The job list, chat and live log on a phone, with example content"></p>
+
+<sub>Screenshots show made-up example content.</sub>
 
 ## What you need
 

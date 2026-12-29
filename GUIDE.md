@@ -35,7 +35,7 @@ Tell it once, under **What he remembers**, what your project is called and which
 - **Pictures** (add-on **Picture maker**): ask for one in the chat.
 - **Video clips** (add-on **Video maker**): ask for a video. Clips are 2 seconds, silent, and take about a minute and a half on an 8 GB card.
 - Both are deleted after a day unless you press **Save**. The language model steps aside while one is made.
-- **Speaking and listening:** with **Transcripts and subtitles** there is a microphone beside the message field; with **Read aloud**, answers get a **Hear it** button. Both work at the PC only. Recordings are deleted at once.
+- **Speaking and listening:** with **Transcripts and subtitles** there is a microphone beside the message field; with **Read aloud**, answers get a speaker button. Both work at the PC only. Recordings are deleted at once.
 
 ## Extras
 
