@@ -13,7 +13,7 @@ with zipfile.ZipFile(os.path.join(OUT, "app.zip"), "w", zipfile.ZIP_DEFLATED) as
             for n in names:
                 if "__pycache__" not in folder and os.path.basename(folder) != "test":
                     z.write(os.path.join(folder, n), os.path.relpath(os.path.join(folder, n), APP))
-    for n in ("README.md", "GUIDE.md", "LICENSES.md", "installer/parts.json"):
+    for n in ("README.md", "GUIDE.md", "LICENSES.md", "LICENSE.md", "Apache-2.0.txt", "installer/parts.json"):
         z.write(os.path.join(APP, n), n)
 exe = os.path.join(OUT, "The Nightwatch Setup.exe")
 r = subprocess.run([os.path.join(NET, "csc.exe"), "/nologo", "/target:winexe", "/platform:x64", "/optimize", "/out:" + exe, "/win32icon:" + os.path.join(APP, "app", "icon.ico"),

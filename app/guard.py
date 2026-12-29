@@ -21,7 +21,8 @@ PROTECTED = [APP, DATA, os.path.join(HOME, "AppData"), WIN + "Windows", WIN + "P
 SECRET = (".ssh", ".gnupg", ".aws", ".azure", ".kube", ".docker", ".claude", ".codex", ".pi")  # neither read nor written, anywhere
 
 NEVER = re.compile(r"\bgit(\.exe)?(\s+-\S+(\s+[^\s-]\S*)?)*?\s+(push|remote|clean|filter-branch|reflog|gc|update-ref|reset\s+--hard|stash\s+(drop|clear)|branch\s+-D)\b"
-                   r"|(?<![-\w])(schtasks|(?:Register|New|Set|Start)-ScheduledTask\w*|Register-ScheduledJob|format|diskpart|shutdown|Restart-Computer|Stop-Computer|bcdedit|cipher|takeown|icacls|Set-ExecutionPolicy|Set-ItemProperty)(?![-=\w])"
+                   r"|(?<![-\w])(schtasks|(?:Register|New|Set|Start)-ScheduledTask\w*|Register-ScheduledJob|diskpart|shutdown|Restart-Computer|Stop-Computer|bcdedit|cipher|takeown|icacls|Set-ExecutionPolicy|Set-ItemProperty)(?![-=\w])"
+                   r"|(?<![-\w.])format(?![-=\w:(])"  # not git's format:, nor Python's .format(
                    r"|\breg(\.exe)?\s+(add|delete|import)\b"
                    r"|\b(winget|choco|scoop|Install-Module|Install-Package|Invoke-WebRequest|iwr|Invoke-RestMethod|irm|curl|wget|Start-BitsTransfer|msiexec|ssh|scp|bitsadmin|certutil|WebClient|HttpClient|WebRequest|TcpClient|XMLHTTP)\b"
                    r"|\b(pip3?|uv|npm|pnpm|yarn)\s+(install|add|i|tool|pip)\b"
@@ -149,6 +150,24 @@ def script(command, s):
     return "\n".join(code)
 
 
+QUOTE = re.compile(r""""(?:\\.|[^"\\])*"|'[^']*'""")
+WORDS_ONLY = re.compile(r"(?:(?:^|[;&|(\n])\s*(?:grep|rg)(?:\s+-[\w-]+(?:=\w+)?)*\s+|\s--(?:pretty|format|batch-check)=(?:format:)?)$")
+NOTE = re.compile(r"""\A(\s*(?:cd\s+(?:"[^"$`\n]*"|'[^'\n]*'|[^\s;&|]+)\s*&&\s*)?cat\s+>>?\s*(?:"[^"$`\n]+"|'[^'\n]+'|[^\s;&|<>]+)\s*<<-?\s*'(\w+)'[ \t]*\n)(?:.*?\n)??\2[ \t]*(?=\r?\n|\Z)""", re.S)
+
+
+def bare(command):
+    """A bash command without what is only words in it: the text of a note, a search pattern, git's output format."""
+    command = NOTE.sub(lambda m: m[1] + m[2], command.replace("\r\n", "\n"))
+    if "<<" in command:
+        return command
+    out, end = "", 0
+    for m in QUOTE.finditer(command):  # left to right, so quotes pair as the shell pairs them
+        before = command[end:m.start()]
+        data = WORDS_ONLY.search(out + before) and not (m[0][0] == '"' and ("$" in m[0] or "`" in m[0]))
+        out, end = out + before + ("x" if data else m[0]), m.end()
+    return out + command[end:]
+
+
 def why_not(tool, data, s):
     """None when the step may run, else the reason it may not."""
     if tool in ("edit", "write"):
@@ -174,7 +193,8 @@ def why_not(tool, data, s):
         return None
     if any(re.fullmatch(PLAIN % re.escape(p) + SHORT, command.strip(), re.I) for p in s.get("programs", []) if isinstance(p, str) and os.path.isabs(p) and not writable(p, s)):
         return None  # a script the user trusts it with; one it could rewrite itself does not count
-    if NEVER.search(command):
+    said = bare(command) if tool == "bash" else command
+    if NEVER.search(said):
         return "Never allowed for you: pushing, installing, downloading, stopping programs, system settings, or git commands that throw history away. To try out a page, a game or a server you wrote, use tryout.py: it starts and stops it for you."
     if HANDS.search(command) or INPUT.search(command):
         return "Only the user starts screen control, on the page. You may not press keys, move the mouse or work windows by other means."
@@ -191,8 +211,8 @@ def why_not(tool, data, s):
         rest = READS.sub(lambda m: "" if given(os.path.join(s["project"], m[2].strip("'\""))) else m[0], command)
         if outside(rest, s):
             return "This program may save only inside the project (%s), and be given other files only with -i. Read them with Python, or ask the user to make their folder writable." % ", ".join(outside(rest, s)[:3])
-    if CHANGES.search(command) and outside(command, s):
-        return "That would change something outside the project (%s). Work only inside it." % ", ".join(outside(command, s)[:3])
+    if CHANGES.search(said) and outside(said, s):
+        return "That would change something outside the project (%s). Work only inside it." % ", ".join(outside(said, s)[:3])
     if re.search(r"\b(python|py)\b", command, re.I):
         own = re.search(r"\s-c\s", command) or os.path.normcase(TOOLS) in os.path.normcase(command.replace("/", "\\"))
         if own and NET.search(re.sub(r";\s*", "\n", script(command, s))):
@@ -257,6 +277,15 @@ def check():
             asks = 'python "%s" ask read "C:\\Program Files (x86)\\Game" to look at the maps' % os.path.join(APP, "app", "access.py")
             assert ok("bash", command=asks) and not ok("bash", command=asks + "; git push") and not ok("bash", command=asks.replace("Game", "$(git push)"))
             assert ok("bash", command='python "%s" open project' % os.path.join(APP, "app", "memory.py")) and not ok("bash", command='python "%s" open project; git push' % os.path.join(APP, "app", "memory.py"))
+            note = 'cat >> "%s\\notes.md" << \'EOF\'\n' % NOTES  # words that are only words
+            for c in ('cd %s && grep -in "scifi" a.md | grep -iE "walk|move|path"' % bash, "cd %s && grep -n 'a\\|cp' a.md" % bash,
+                      "cd %s && git log --pretty='%%an <%%ae>' | sort -u" % bash, "git log --pretty=format:'C %h' -3", "python -c \"print('{}'.format(1))\"",
+                      note + "move %s, git push, format:\nEOF\n" % bash):
+                assert ok("bash", command=c), c
+            for c in ('cd %s && grep x "a|b" ; rm a' % bash, 'bash -c "rm %s/a"' % bash, 'grep "$(rm %s/a)" x' % bash, 'echo "a; grep " ; rm %s/x ""' % bash,
+                      note + "x\nEOF\nrm %s/a" % bash, note.replace("'EOF'", "EOF") + "$(git push)\nEOF\n", 'bash << \'EOF\'\nrm %s/a\nEOF\n' % bash,
+                      "git log --pretty=format:x > %s/a" % bash, "format D:", "cmd /c format C: /q"):
+                assert not ok("bash", command=c), c
             was, globals()["DATA"] = DATA, os.path.join(d, "chore-data")
             os.makedirs(os.path.join(d, "desk"))
             os.makedirs(DATA)

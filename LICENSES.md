@@ -1,11 +1,11 @@
 # Licences
 
-What The Nightwatch is built from, and what each part asks of anyone who passes the program on. Read from the parts themselves unless marked "not checked". This is a private beta: please do not pass it on.
+What The Nightwatch is built from, and what each part asks of anyone who passes the program on. Read from the parts themselves unless marked "not checked". The Nightwatch's own code is under [PolyForm Noncommercial 1.0.0](LICENSE.md); the parts below keep their own licences.
 Not legal advice.
 
 | Part | Licence | In this repository? | When passing it on |
 |---|---|---|---|
-| Our own code (`app`, `agent`, `start.cmd`) | **not decided yet** | yes | until it is decided, nobody else has the right to use or pass it on |
+| Our own code (`app`, `agent`, `start.cmd`) | PolyForm Noncommercial 1.0.0 (`LICENSE.md`) | yes | keep that file and its notice; no commercial use |
 | Pi 1.11.0 (earendil-works/pi) | MIT (`package.json`) | no, downloaded | include its copyright and licence text; the release zip holds no licence file, take it from its repository |
 | Parts built into `pi.exe` (runtime and libraries) | not checked | no | check before shipping `pi.exe` ourselves; not needed while each user downloads it |
 | llama.cpp | MIT (not checked against the release: it holds only `LICENSE-LLVM-OpenMP`) | no | include both licence texts |
@@ -15,7 +15,7 @@ Not legal advice.
 | ComfyUI 0.50.0, portable (Comfy-Org/ComfyUI) | GPL-3.0 (`LICENSE` in it); the parts packed with it were not checked | no, downloaded | a separate program we only talk to; let each user download it |
 | Picture model Z-Image Turbo (Tongyi-MAI), files repacked by Comfy-Org | Apache-2.0 (stated on its page); its text reader (Qwen 3 4B) and `ae.safetensors` were not checked on their own | no | include the licence text; let each user download them |
 | Video model Wan 2.2 TI2V 5B (Wan-AI), files repacked by Comfy-Org, with its text reader umt5 xxl and its VAE | Apache-2.0 (stated on its page); the text reader and VAE were not checked on their own | no | include the licence text; let each user download them |
-| Its chat template, changed by us (`agent\template-think.jinja`) | Apache-2.0 like the model | yes | include the licence text and say that it was changed |
+| Its chat template, changed by us (`agent\template-think.jinja`) | Apache-2.0 like the model (text in `Apache-2.0.txt`) | yes | keep that text with it. It was changed from the original |
 
 Downloaded by the installer from their makers on the user's PC. Nothing of them is in the installer file. Licences as their projects state them, not read part by part:
 
@@ -50,8 +50,8 @@ Services `app/web.py` asks when the user switches the web on (nothing of them is
 
 | Service | Terms |
 |---|---|
-| Marginalia Search | its shared key "public", often rate-limited. Results from its free keys are under CC-BY-NC-SA 4.0: not for commercial use. Before other people get the program: ask for a key of our own or let each user enter theirs |
-| Google News (its feed for news readers) | no account; for personal use. Not for passing on before its terms were read |
+| Marginalia Search | its shared key "public", often rate-limited. Results from its free keys are under CC-BY-NC-SA 4.0: not for commercial use. Shipped with the shared key, for non-commercial use |
+| Google News (its feed for news readers) | no account; for personal use only. Its terms were not read in full |
 | DuckDuckGo short answers, Stack Exchange, Open-Meteo | their public interfaces without an account; Open-Meteo's free one is for non-commercial use. Their terms were not read in full yet |
 | GitHub and Wikipedia | their public interfaces without an account; their terms were not read yet |
 
