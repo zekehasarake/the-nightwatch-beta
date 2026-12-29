@@ -10,7 +10,7 @@
 - **Chats, from the PC or your phone.** Send it pictures, videos and documents.
 - **Makes pictures and short video clips** (optional, Nvidia cards only).
 - **Keeps to your PC.** The AI model runs locally. Web search is off until you turn it on.
-- **Asks first.** A guard checks every step before it is taken.
+- **Runs commands on your PC.** To do its jobs it writes files and runs commands by itself, without asking first. A guard checks each step.
 
 ## What you need
 
@@ -39,7 +39,7 @@ To update, run the newer Setup over the old one. To remove it, use Windows Setti
 ## Before you rely on it
 
 - **It makes mistakes.** Look over its work before you use it.
-- **The guard is not a sandbox.** It reads the commands the model wants to run and refuses risky ones. That protects against accidents, not against a determined attacker.
+- **It runs commands as you, and the guard is only a word filter.** It is not a sandbox: it reads the text of each command and refuses the ones that look risky. That catches accidents, but a command worded another way can get past it, so don't give it work from people or pages you don't trust.
 - **The phone page is for your home network only.** It is not encrypted. Anyone with its address can give it jobs, so keep the address to yourself.
 - **"Work on my screen" is experimental.** It asks before every click. Read each question before you allow it.
 - **Web search uses outside services** (listed in [LICENSES.md](LICENSES.md)). Your search words are sent to them.
