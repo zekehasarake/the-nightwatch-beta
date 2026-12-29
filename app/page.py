@@ -39,6 +39,7 @@ import speak
 import picture
 import power
 import qr
+import update as update_program
 from run import CONDENSE_AT
 
 PORT, PHONE_PORT = 8095, 8096
@@ -729,6 +730,8 @@ def act(what, text, here=True):
         except OSError as e:
             return "The phone page could not start: %s" % e
         change_settings(phone=True)
+    elif what == "update":
+        return update_program.update() if here else "Only at the computer."
     elif what == "quit":
         threading.Timer(0.5, quit_all).start()
     elif what == "pause":

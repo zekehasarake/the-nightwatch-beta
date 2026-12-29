@@ -84,6 +84,7 @@ It refuses to buy, pay, order, sign in, agree, install, allow or permanently del
 - **Start with Windows:** a switch on the page (at the PC).
 - **Switching off:** ask it to "switch the PC off at 2:00". The page shows it with a **Cancel** button.
 - **Closing the window** leaves it running. **Quit** on the page ends it.
+- **Updating:** **Control**, then **Update**, fetches the newest release and replaces only the program's files (the old ones are kept in `data\old-app`). If a release needs new parts, it asks you to run its Setup file instead.
 
 ## Other AI agents
 

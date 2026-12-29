@@ -171,6 +171,7 @@ dialog{border:0;border-radius:var(--r);background:var(--card);color:var(--text);
 <button type="button" class="btn" id="bell" aria-pressed="false" hidden>Notify me</button><span class="hint" id="bellh" hidden>A Windows notice when he answers, asks you something, or finishes a job, while this window is in the background.</span>
 <button type="button" class="btn" id="again" hidden>Show me around</button><span class="hint" id="againh" hidden>The tour again, from the start.</span>
 <button type="button" class="btn" id="addphone" hidden>Add a phone</button><span class="hint" id="addphoneh" hidden>Watch and write from your phone: a code to scan.</span>
+<button type="button" class="btn" id="update" hidden>Update</button><span class="hint" id="updateh" hidden>Looks for a newer version and installs it. Your settings and jobs stay.</span>
 </div><p class="hint" style="margin:.8rem 0 0">Pause jobs, at the top: he finishes the job in hand, then waits, and you can chat with him. Saved work and the job list are never lost.</p></div></details></div>
 </div></div><div class="wrap" id="freshed" role="status" style="padding-top:.8rem"></div></div></section>
 <section id="live" hidden><div class="wrap chips" role="group" aria-label="Show"><div class="seg"><button data-show="" aria-pressed="true">All</button><button data-show="answers" aria-pressed="false">His words</button><button data-show="commands" aria-pressed="false">Commands</button></div><button type="button" class="wipe" data-clear="live">Clear</button></div>
@@ -254,7 +255,7 @@ const w=d.words;if(!w&&changed('g',0))$('glance').textContent='Nothing yet';if(w
 const head=!d.project?'Choose a project to begin':!d.running?'Stopped':d.loading?'Loading the model':d.now?d.paused?'Finishing this job, then pausing':'Working':d.idle?d.paused?'Paused':'Waiting for a job':'Talking with you';
 if($('state').textContent!==head)$('state').textContent=head;$('dot').className=!d.running?'off':!d.idle?'busy':d.paused?'paused':'idle';
 $('job').textContent=!d.running?(d.stopped):d.now||(d.held?'The PC is busy with a build or game. He starts the job when it is done':d.idle?'Write to him any time':'');
-$('bstart').hidden=!d.project||d.running&&!d.paused;$('bstop').hidden=d.paused||!d.running;$('setup').hidden=!!d.project;for(const i of ['again','againh','addphone','addphoneh'])$(i).hidden=!d.here;if(d.welcome&&!toured){toured=true;tour()}
+$('bstart').hidden=!d.project||d.running&&!d.paused;$('bstop').hidden=d.paused||!d.running;$('setup').hidden=!!d.project;for(const i of ['again','againh','addphone','addphoneh','update','updateh'])$(i).hidden=!d.here;if(d.welcome&&!toured){toured=true;tour()}
 $('stats').hidden=!d.now&&!d.speed;$('sspeed').textContent=d.speed||'-';const m=d.minutes;$('smin').textContent=m===null?'-':m<60?m+' min':Math.floor(m/60)+' h '+m%60;$('sstep').textContent=d.count;$('smem').textContent=d.memory===null?'-':d.memory+'%';$('mmem').value=d.memory||0;
 const wait=d.jobs.filter(j=>!/^\s*[#\[]/.test(j)),fin=d.jobs.filter(j=>/^\s*\[/.test(j)).reverse();
 if(changed('j',[wait,fin,d.now])){for(const [id,l,none] of [['jobs',wait,'Nothing waiting. Add a job below.'],['done',fin,'Nothing done yet']]){const all={now:d.now,wait:wait.filter(x=>x!==d.now)};$(id).replaceChildren(...(l.length?l.map((x,i)=>jobRow(x,i,all)):[row(none)]))}$('nwait').textContent=wait.length;$('ndone').textContent=fin.length}
@@ -386,6 +387,7 @@ $('tnext').onclick=()=>at<way.length-1?stop(at+1):$('tour').close();$('tback').o
 $('tour').onclose=()=>{const full=way.length>1;touring=false;home.replaceWith($('dot'));if(full){show('status');send('welcomed')}};
 $('tour').onkeydown=e=>{if(e.key==='ArrowRight'&&at<way.length-1)stop(at+1);if(e.key==='ArrowLeft'&&at)stop(at-1)};
 addEventListener('resize',place);$('again').onclick=()=>tour();$('addphone').onclick=()=>tour(PHONE);
+$('update').onclick=async e=>{if(!confirm('Look for a newer version and install it?'))return;e.target.disabled=true;$('updateh').textContent='Looking...';await send('update','','updateh');e.target.disabled=false};
 // a slide to the left presses the item's own x
 let sl=null;addEventListener('touchstart',e=>{const t=e.touches.length===1&&e.target.closest('li,.m'),b=t&&t.querySelector('.del');sl=b?{t,b,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
 addEventListener('touchmove',e=>{if(!sl)return;const x=e.touches[0].clientX-sl.x,y=e.touches[0].clientY-sl.y;if(!sl.on){if(Math.abs(y)>10||x>10){sl=null;return}if(x>-12)return;sl.on=true;sl.t.classList.add('sliding')}

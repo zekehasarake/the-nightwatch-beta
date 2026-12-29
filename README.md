@@ -40,7 +40,7 @@
 3. Check what it found about your PC, pick your extras, and start the download. If it breaks off, it continues where it stopped.
 4. Open **The Nightwatch** from your desktop. The owl will show you around.
 
-To update, run the newer Setup over the old one. To remove it, use Windows Settings, Installed apps. Your settings and its memories are kept unless you tick the box to delete them.
+To update, press **Update** under **Control** on the page. To remove it, use Windows Settings, Installed apps. Your settings and its memories are kept unless you tick the box to delete them.
 
 ## The owl's eyes
 
