@@ -202,7 +202,7 @@ def data():
         minutes = max(0, int(time.time() - clock(last)) // 60)
     talk, entries = messages(), shown()
     asked = next((x for x in reversed(talk) if not x.get("reply") or "Question for you:" in x["text"]), {})
-    return {"project": s["project"], "desk": guard.desk(s), "web": s.get("web") is True, "connector": s.get("connector") is True, "startup": os.path.exists(STARTUP), "notices": notices(), "connect": os.path.join(HERE, "connect.py"), "screen": {"on": s.get("screen") is True, "busy": os.path.exists(hands.WISH)}, "play": True, "hears": bool(ears()), "speaks": speak.ready(), "language": s.get("language") or "", "languages": [[x["key"], x["name"]] for x in addons.languages()], "talk": "project" if s.get("talk") == "project" else "casual", "looked": lines("looked")[-20:], "running": running, "paused": os.path.exists(c.PAUSED), "held": running and bool(log) and log[-1][13:].startswith("The job waits"), "jobs": [x for x in jobs if x.strip()], "now": now,
+    return {"project": s["project"], "desk": guard.desk(s), "web": s.get("web") is True, "connector": s.get("connector") is True, "startup": os.path.exists(STARTUP), "notices": notices(), "newer": newest, "connect": os.path.join(HERE, "connect.py"), "screen": {"on": s.get("screen") is True, "busy": os.path.exists(hands.WISH)}, "play": True, "hears": bool(ears()), "speaks": speak.ready(), "language": s.get("language") or "", "languages": [[x["key"], x["name"]] for x in addons.languages()], "talk": "project" if s.get("talk") == "project" else "casual", "looked": lines("looked")[-20:], "running": running, "paused": os.path.exists(c.PAUSED), "held": running and bool(log) and log[-1][13:].startswith("The job waits"), "jobs": [x for x in jobs if x.strip()], "now": now,
             "idle": not running or not log or log[-1][13:].startswith(("Paused", "Nothing on the list", "The job waits")), "loading": bool(log) and log[-1][13:].startswith("Loading") and not (events.entries and (events.entries[-1]["when"] or 0) / 1000 >= clock(log[-1])),
             "stopped": next((x[22:] for x in reversed(log) if x[13:].startswith("Stopped: ")), ""), "log": lines("log")[-30:], "steps": [x for x in entries if x["kind"] == "runs"][-6:], "words": next((x for x in reversed(entries) if x["kind"] in ("says", "thinks")), None),
             "count": events.steps, "speed": speed(), "minutes": minutes, "memory": events.memory and min(100, events.memory * 100 // CONDENSE_AT), "messages": talk, "question": asked["text"].split("Question for you:")[-1].strip() if asked.get("reply") else None,
@@ -514,9 +514,20 @@ def watch_power():
             print("power:", e)
 
 
-def quit_all():
+def quit_all(again=False):
     end()
+    if again:  # "--again" waits for this one to let go of the port
+        subprocess.Popen([sys.executable, "-B", os.path.abspath(__file__), "--again", *sys.argv[1:]])
     os._exit(0)
+
+
+newest = None  # a newer version, looked up once at the start
+
+
+def look_for_update():
+    global newest
+    if setting("update_check") is not False:
+        newest = update_program.newer()
 
 
 def setting(name):
@@ -731,7 +742,12 @@ def act(what, text, here=True):
             return "The phone page could not start: %s" % e
         change_settings(phone=True)
     elif what == "update":
-        return update_program.update() if here else "Only at the computer."
+        if not here:
+            return "Only at the computer."
+        said = update_program.update()
+        if said.startswith("Updated to"):
+            threading.Timer(2, quit_all, [True]).start()
+        return said
     elif what == "quit":
         threading.Timer(0.5, quit_all).start()
     elif what == "pause":
@@ -1068,17 +1084,25 @@ if __name__ == "__main__":
     extras.on_path()
     if sys.argv[1:] == ["--check"]:
         check()
-    elif sys.argv[1:] in ([], ["--no-browser"], ["--window"]):
-        try:
-            server = Server(("127.0.0.1", PORT), Handler)
-        except OSError:  # it runs already
-            sys.exit(show(True) if sys.argv[1:] == ["--window"] else "The program is already running.")
+    elif sys.argv[1:] in ([], ["--no-browser"], ["--window"], ["--again"], ["--again", "--no-browser"], ["--again", "--window"]):
+        again = "--again" in sys.argv
+        if again:
+            sys.argv.remove("--again")
+        for attempt in range(30 if again else 1):
+            try:
+                server = Server(("127.0.0.1", PORT), Handler)
+                break
+            except OSError:  # it runs already
+                if attempt + 1 == (30 if again else 1):
+                    sys.exit(show(True) if sys.argv[1:] == ["--window"] else "The program is already running.")
+                time.sleep(1)
         if update():  # only the first start does this: never under a running program
             server.server_close()
             subprocess.Popen([sys.executable, "-B", os.path.abspath(__file__), *sys.argv[1:]])
             sys.exit()
         start()
         threading.Thread(target=watch_power, daemon=True).start()
+        threading.Thread(target=look_for_update, daemon=True).start()
         if setting("phone") is True:
             phone()
         if sys.argv[1:] != ["--no-browser"]:

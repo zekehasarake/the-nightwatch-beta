@@ -40,7 +40,7 @@
 3. Check what it found about your PC, pick your extras, and start the download. If it breaks off, it continues where it stopped.
 4. Open **The Nightwatch** from your desktop. The owl will show you around.
 
-To update, press **Update** under **Control** on the page. To remove it, use Windows Settings, Installed apps. Your settings and its memories are kept unless you tick the box to delete them.
+When there is a newer version, a button appears at the top of the page; press it, or **Update** under **Control**. To see whether there is one, it asks GitHub at each start. To remove it, use Windows Settings, Installed apps. Your settings and its memories are kept unless you tick the box to delete them.
 
 ## The owl's eyes
 

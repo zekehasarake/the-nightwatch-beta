@@ -8,7 +8,7 @@ import sys
 import urllib.request
 import zipfile
 
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 REPO = "zekehasarake/the-nightwatch-beta"
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDERS, FILES = ("app", "agent"), ("README.md", "GUIDE.md", "LICENSES.md", "LICENSE.md", "Apache-2.0.txt")
@@ -55,19 +55,34 @@ def put(archive, app, data):
             f.write(b)
 
 
+def latest():
+    releases = json.loads(fetch("https://api.github.com/repos/%s/releases" % REPO))
+    return max((x["tag_name"] for x in releases if not x["draft"]), key=number)
+
+
+def newer(app=APP):
+    """The version there is to fetch, or None; quiet when offline."""
+    try:
+        if not os.path.exists(os.path.join(app, ".git")):
+            tag = latest()
+            if number(tag) > number(VERSION):
+                return tag.lstrip("v").split("-")[0]
+    except Exception:
+        pass
+
+
 def update(app=APP):
     """What happened, in words for the user."""
     if os.path.exists(os.path.join(app, ".git")):
         return "This copy follows git and updates itself when it starts."
     try:
-        releases = json.loads(fetch("https://api.github.com/repos/%s/releases" % REPO))
-        tag = max((x["tag_name"] for x in releases if not x["draft"]), key=number)
+        tag = latest()
         if number(tag) <= number(VERSION):
             return "You have the newest version (%s)." % VERSION
         wrong = put(fetch("https://github.com/%s/archive/refs/tags/%s.zip" % (REPO, tag)), app, os.path.join(app, "data"))
     except Exception as e:  # offline, GitHub's limit, a damaged download
         return "The update did not work: %s" % e
-    return wrong or "Updated to %s. Press Quit, then open The Nightwatch again." % tag.lstrip("v").split("-")[0]
+    return wrong or "Updated to %s. Restarting..." % tag.lstrip("v").split("-")[0]
 
 
 def check():
@@ -97,6 +112,12 @@ def check():
             pass
         assert read("app/page.py") == "a = 2"
     assert number("v0.1.10-beta") > number("v0.1.9-beta")
+    global latest
+    was, latest = latest, lambda: "v99.0.0-beta"
+    assert newer(d) == "99.0.0"
+    latest = lambda: "v0.0.1"
+    assert newer(d) is None
+    latest = was
     print("update.py OK")
 
 
