@@ -8,7 +8,7 @@ import sys
 import urllib.request
 import zipfile
 
-VERSION = "0.1.5"
+VERSION = "0.1.0"
 REPO = "zekehasarake/the-nightwatch-beta"
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDERS, FILES = ("app", "agent"), ("README.md", "GUIDE.md", "LICENSES.md", "LICENSE.md", "Apache-2.0.txt")
