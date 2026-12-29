@@ -169,7 +169,7 @@ dialog{border:0;border-radius:var(--r);background:var(--card);color:var(--text);
 <button type="button" class="btn warn act" data-act="quit" data-ask="Shut The Nightwatch down? His run, the model and this page close. The job list and his saved work stay.">Quit</button><span class="hint">Everything off, this page too. The shortcut starts it again.</span>
 <button type="button" class="btn warn" data-clear="all">Clear everything</button><span class="hint">Queue, done jobs, chat, live log, look-ups and logs. A job in hand, saved work, his memory, plans, folders and settings stay.</span>
 <button type="button" class="btn" id="bell" aria-pressed="false" hidden>Notify me</button><span class="hint" id="bellh" hidden>A Windows notice when he answers, asks you something, or finishes a job, while this window is in the background.</span>
-<button type="button" class="btn" id="again" hidden>Show me round</button><span class="hint" id="againh" hidden>The tour again, from the start.</span>
+<button type="button" class="btn" id="again" hidden>Show me around</button><span class="hint" id="againh" hidden>The tour again, from the start.</span>
 <button type="button" class="btn" id="addphone" hidden>Add a phone</button><span class="hint" id="addphoneh" hidden>Watch and write from your phone: a code to scan.</span>
 </div><p class="hint" style="margin:.8rem 0 0">Pause jobs, at the top: he finishes the job in hand, then waits, and you can chat with him. Saved work and the job list are never lost.</p></div></details></div>
 </div></div><div class="wrap" id="freshed" role="status" style="padding-top:.8rem"></div></div></section>
@@ -353,11 +353,14 @@ if(k==='read'||confirm((k==='remove'?'Take this folder away from him?':'Let him 
 const para=(...t)=>t.map(x=>el('p','',x));
 const EYES=[['#5dffbf','Green, fixed on you: I am working or answering'],['#93a09b','Grey, looking around: nothing to do, I keep watch'],['#ffc45c','Amber: jobs are paused'],['#ff5a50','Red: switched off, or no connection']];
 function stops(){const new_=!$('setup').hidden,l=[
-[null,'status','Hello, I am on watch',()=>para('This is The Nightwatch: an assistant that lives on your own PC. Give it jobs or just talk to it, from here or from your phone.','Shall I show you round? It takes about a minute.')],
+[null,'status','Hello, I am on watch',()=>para('This is The Nightwatch: an assistant that lives on your own PC. Give it jobs or just talk to it, from here or from your phone.','Shall I show you around? It takes about a minute.')],
 [null,'status','My eyes tell you how it goes',()=>{const d=el('dl');for(const [c,x] of EYES){const t=el('dt');t.style.setProperty('--c',c);t.append(el('i'),el('i'));d.append(t,el('dd','',x))}return [d]}]];
 if(new_)l.push(['#setup','status','Start here: choose a project',()=>para('Paste the folder of something you want help with. It must be a git project, so every change can be taken back.','I change files only in there. I start once you have chosen it.')]);
 l.push([()=>$('addj').closest('.card'),'status','Give me jobs',()=>para('Write down what should be done, one job at a time. I work through the list from the top, check my work and save it. Is it something bigger? Tick Project, and I break it into steps first.','You need not stay: what I did is under Saved work.')]);
 if(!$('bstop').hidden)l.push(['#bstop','status','Need the PC for yourself?',()=>para('Pause jobs lets me finish the job in hand and then wait. You can still write to me meanwhile.')]);
+const group=n=>()=>document.querySelectorAll('h2.sec + .card.group')[n];
+l.push([group(0),'status','What I keep, and when',()=>para('Planned: have something done at a set time. What he remembers: what I keep about you, which you can add to or delete. Folders: where I may look and write.')],
+[group(1),'status','Make me do more',()=>para('Web look-up and other AI agents stay off until you switch them on. Add-ons brings pictures, short videos, office documents, speech, games and more.','I can also start with Windows.')]);
 l.push(['nav [data-view=live]','live','Look over my shoulder',()=>para('The live log shows every step as I take it: what I say, what I run and what comes out.')],
 ['#form','chat','Write to me',()=>para('Ask me anything. With the paper clip you send pictures, videos and files.','Tick Urgent and I read it at once, even in the middle of a job.')],
 ['#talk .seg','chat','Two ways to talk',()=>para('Casual is for anything at all. Project is for questions about your project, with its rules in mind.')]);
@@ -376,7 +379,7 @@ if(t){t.scrollIntoView({block:'nearest'});const b=t.getBoundingClientRect(),top=
 x=Math.min(W-w-12,Math.max(12,cx-w/2));y=end+18+h<H?end+18:top-18-h>0?top-18-h:H-h-12;if(y===H-h-12&&right+18+w<W){x=right+18;y=Math.max(12,Math.min(H-h-12,top))}else if(y===H-h-12&&left-18-w>0){x=left-18-w;y=Math.max(12,Math.min(H-h-12,top))}}
 else{r.left=cx+'px';r.top=cy+'px';r.width=r.height='0px'}
 tip.style.left=x+'px';tip.style.top=y+'px';const dx=t?cx-(x+57):0,dy=t?cy-(y+55):0,n=48/(Math.hypot(dx,dy)||1),s=$('dot').style;s.setProperty('--x',(t?dx*n:26)+'px');s.setProperty('--y',(t?dy*n:-24)+'px');s.setProperty('--pace','.35s')}
-function stop(i){at=i;const [,v,title,make]=way[i];show(v);$('ttitle').textContent=title;$('tbody').replaceChildren(...make());$('tnum').textContent=way.length>1?i+1+' of '+way.length:'';$('tback').hidden=!i;$('tskip').hidden=i===way.length-1;$('tnext').textContent=i===way.length-1?'Done':i?'Next':'Show me round';if(way[i][0]&&typeof way[i][0]==='function'){const d=way[i][0]();if(d.tagName==='DETAILS')d.open=true}place();$('tnext').focus()}
+function stop(i){at=i;const [,v,title,make]=way[i];show(v);$('ttitle').textContent=title;$('tbody').replaceChildren(...make());$('tnum').textContent=way.length>1?i+1+' of '+way.length:'';$('tback').hidden=!i;$('tskip').hidden=i===way.length-1;$('tnext').textContent=i===way.length-1?'Done':i?'Next':'Show me around';if(way[i][0]&&typeof way[i][0]==='function'){const d=way[i][0]();if(d.tagName==='DETAILS')d.open=true}place();$('tnext').focus()}
 function tour(only){way=only?[only]:stops();touring=true;const d=$('dot');home=el('span');home.style.cssText='flex:none;width:58px;height:55px';d.before(home);$('tip').querySelector('.top').prepend(d);$('tour').showModal();stop(0)}
 $('tnext').onclick=()=>at<way.length-1?stop(at+1):$('tour').close();$('tback').onclick=()=>stop(at-1);$('tskip').onclick=()=>$('tour').close();
 $('tour').onclose=()=>{const full=way.length>1;touring=false;home.replaceWith($('dot'));if(full){show('status');send('welcomed')}};

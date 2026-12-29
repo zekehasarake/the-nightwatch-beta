@@ -5,11 +5,18 @@
 
 ## What it does
 
-- **Works through a job list.** Put chores on the list and it does them one by one. Files it makes are saved in `Documents\The Nightwatch`.
+- **Works through a job list.** Put chores on the list and it does them one by one, or at a time you set. Big jobs are split into steps.
+- **Keeps its results.** Files it makes are saved in `Documents\The Nightwatch` and can be opened from the page.
+- **Remembers.** It keeps short notes about you and how you like things done, which you can read and delete.
 - **Works on your project.** Jobs that belong to your project follow its rules. Work that fails your checks is undone.
-- **Chats, from the PC or your phone.** Send it pictures, videos and documents.
+- **Chats, from the PC or your phone.** Casual or about your project. Send it pictures, videos and documents, and let it help you word a request.
 - **Makes pictures and short video clips** (optional, Nvidia cards only).
+- **Extras you can add:** office documents and PDF, video and sound editing, transcripts, read aloud, photo batches, data and charts, web coding and game making.
+- **Tries what it builds** in a hidden browser, and can build small tools for itself.
+- **Helps port programs:** reads game files and compares screenshots.
 - **Keeps to your PC.** The AI model runs locally. Web search is off until you turn it on.
+- **Can work on your screen** (experimental, off by default), asking before every click.
+- **Fits around you.** Start with Windows, switch the PC off at a time you name, or let other AI agents on your PC ask it things.
 - **Runs commands on your PC.** To do its jobs it writes files and runs commands by itself, without asking first. A guard checks each step.
 
 ## What you need
@@ -23,7 +30,7 @@
 1. Download `The Nightwatch Setup.exe` from this repository's **Releases** page.
 2. Run it. Windows will warn you because the file is not signed: choose **More info**, then **Run anyway**.
 3. Check what it found about your PC, pick your extras, and start the download. If it breaks off, it continues where it stopped.
-4. Open **The Nightwatch** from your desktop. The owl will show you round.
+4. Open **The Nightwatch** from your desktop. The owl will show you around.
 
 To update, run the newer Setup over the old one. To remove it, use Windows Settings, Installed apps. Your settings and its memories are kept unless you tick the box to delete them.
 
